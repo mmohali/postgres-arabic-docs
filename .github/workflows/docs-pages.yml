@@ -1,0 +1,68 @@
+name: Build and deploy Arabic documentation
+
+on:
+  push:
+    branches:
+      - docs-19
+  pull_request:
+    branches:
+      - docs-19
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Arabic project
+        uses: actions/checkout@v4
+
+      - name: Read PostgreSQL source revision
+        id: upstream
+        shell: bash
+        run: echo "revision=$(python3 -c 'import json; print(json.load(open(\"doc/upstream.json\"))[\"commit\"])')" >> "$GITHUB_OUTPUT"
+
+      - name: Check out PostgreSQL
+        uses: actions/checkout@v4
+        with:
+          repository: postgres/postgres
+          ref: ${{ steps.upstream.outputs.revision }}
+          path: upstream-postgresql
+          fetch-depth: 1
+
+      - name: Install documentation build dependencies
+        run: sudo apt-get update && sudo apt-get install --yes docbook-xml docbook-xsl libxml2-utils xsltproc
+
+      - name: Build and validate documentation
+        run: scripts/build_docs.sh "$GITHUB_WORKSPACE/upstream-postgresql" "$GITHUB_WORKSPACE/_site"
+
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+

@@ -180,3 +180,24 @@ a.id_link {
 *:hover > a.id_link {
 	visibility: visible;
 }
+
+/* Arabic translation support. Scope RTL behavior to translated elements so
+   untranslated English passages remain readable during incremental work. */
+:lang(ar), [dir="rtl"] {
+	direction: rtl;
+	text-align: right;
+}
+
+:lang(ar) pre,
+:lang(ar) code,
+:lang(ar) kbd,
+:lang(ar) samp,
+:lang(ar) .screen,
+:lang(ar) .synopsis,
+:lang(ar) .programlisting,
+[dir="rtl"] pre,
+[dir="rtl"] code {
+	direction: ltr;
+	text-align: left;
+	unicode-bidi: isolate;
+}

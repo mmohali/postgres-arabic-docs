@@ -1,0 +1,29 @@
+schema_version: 1
+postgresql_major_version: 19
+default_status: untranslated
+
+allowed_statuses:
+  - untranslated
+  - translating
+  - technical_review
+  - language_review
+  - complete
+
+# Add a file here when work begins. Files not listed use default_status.
+files:
+  postgres.sgml:
+    status: untranslated
+    reviewer: null
+  intro.sgml:
+    status: untranslated
+    reviewer: null
+  start.sgml:
+    status: untranslated
+    reviewer: null
+  query.sgml:
+    status: untranslated
+    reviewer: null
+  advanced.sgml:
+    status: untranslated
+    reviewer: null
+
