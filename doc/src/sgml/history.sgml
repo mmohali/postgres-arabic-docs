@@ -193,8 +193,8 @@
   </para>
 
   <para>
-   لا يزال <productname>Postgres</productname> اسمًا رسميًا للمشروع، سواءً
-   بحكم التقليد أو لأن الناس يجدون نطق <productname>Postgres</productname>
+   لا يزال <productname>Postgres</productname> اسمًا رسميًا للمشروع، بحكم
+   الإرث التاريخي، ولأن الناس يجدون نطق <productname>Postgres</productname>
    أسهل من نطق <productname>PostgreSQL</productname>.
   </para>
 
