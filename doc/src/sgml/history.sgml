@@ -19,6 +19,7 @@
 
  <para>
   يمكن الاطلاع على عرض آخر للتاريخ الوارد هنا في بحث الدكتور جو هيلرستين
+  (<foreignphrase lang="en">Joe Hellerstein</foreignphrase>)
   <quote>نظرة إلى الوراء على Postgres</quote>
   <xref linkend="hell18"/>.
  </para>
@@ -90,7 +91,8 @@
   </indexterm>
 
   <para>
-   أضاف أندرو يو وجولي تشن عام ١٩٩٤ مفسّرًا للغة SQL إلى
+   أضاف أندرو يو (<foreignphrase lang="en">Andrew Yu</foreignphrase>) وجولي تشن
+   (<foreignphrase lang="en">Jolly Chen</foreignphrase>) عام ١٩٩٤ مفسّرًا للغة SQL إلى
    <productname>POSTGRES</productname>. ثم أُتيح
    النظام عبر الويب باسم جديد هو <productname>Postgres95</productname>،
    ليشق طريقه في العالم بوصفه نظامًا مفتوح المصدر منحدرًا من شيفرة
