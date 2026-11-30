@@ -91,16 +91,38 @@
 
 <!-- Use Arabic-Indic digits for generated labels inside Arabic content.
      Calling the imported DocBook template first preserves its numbering and
-     punctuation rules; translate() changes only the displayed digits. -->
+     punctuation rules. Hierarchical components are reversed for right-to-left
+     reading before translate() changes the displayed digits. -->
 <xsl:template match="*[@lang='ar' or @xml:lang='ar' or
                        ancestor::*[@lang='ar' or @xml:lang='ar']]"
               mode="label.markup" priority="10">
   <xsl:variable name="label">
     <xsl:apply-imports/>
   </xsl:variable>
-  <xsl:value-of select="translate(string($label),
+  <xsl:variable name="rtl.label">
+    <xsl:call-template name="reverse.arabic.label.components">
+      <xsl:with-param name="label" select="string($label)"/>
+    </xsl:call-template>
+  </xsl:variable>
+  <xsl:value-of select="translate(string($rtl.label),
                                   '0123456789',
                                   '٠١٢٣٤٥٦٧٨٩')"/>
+</xsl:template>
+
+<xsl:template name="reverse.arabic.label.components">
+  <xsl:param name="label"/>
+  <xsl:choose>
+    <xsl:when test="contains($label, '.')">
+      <xsl:call-template name="reverse.arabic.label.components">
+        <xsl:with-param name="label" select="substring-after($label, '.')"/>
+      </xsl:call-template>
+      <xsl:text>.</xsl:text>
+      <xsl:value-of select="substring-before($label, '.')"/>
+    </xsl:when>
+    <xsl:otherwise>
+      <xsl:value-of select="$label"/>
+    </xsl:otherwise>
+  </xsl:choose>
 </xsl:template>
 
 
