@@ -8,6 +8,50 @@
   },
   "terms": [
     {
+      "id": "berkeley",
+      "english": {
+        "term": "Berkeley",
+        "aliases": [
+          "Berkeley, California",
+          "University of California, Berkeley"
+        ]
+      },
+      "arabic": {
+        "preferred": "بيركيلي",
+        "alternatives": []
+      },
+      "definition": {
+        "en": "The Arabic form of Berkeley used for the city, the University of California campus, and the Berkeley POSTGRES project.",
+        "ar": "الصيغة العربية لاسم بيركيلي عند الإشارة إلى المدينة أو حرم جامعة كاليفورنيا أو مشروع POSTGRES في بيركيلي."
+      },
+      "status": "approved",
+      "guidance": {
+        "use": "استخدم «بيركيلي» عند كتابة اسم Berkeley في النص العربي.",
+        "avoid": "تجنّب الصيغة «بيركلي» التي تحذف الياء الثانية."
+      },
+      "text_usage": "translated",
+      "review": {
+        "reviewed_by": [
+          "Mohamed Ali (mmohali)"
+        ],
+        "reviewed_at": "2026-11-30"
+      },
+      "sources": [
+        {
+          "kind": "Arabic Wikipedia",
+          "section": "بيركيلي (كاليفورنيا)",
+          "url": "https://ar.wikipedia.org/wiki/%D8%A8%D9%8A%D8%B1%D9%83%D9%8A%D9%84%D9%8A_(%D9%83%D8%A7%D9%84%D9%8A%D9%81%D9%88%D8%B1%D9%86%D9%8A%D8%A7)"
+        },
+        {
+          "kind": "Source",
+          "revision": "4fba8bb0e57c3c281cbf28f4b5e172ca89baae03",
+          "file": "doc/src/sgml/history.sgml",
+          "line": 15,
+          "url": "https://github.com/postgres/postgres/blob/4fba8bb0e57c3c281cbf28f4b5e172ca89baae03/doc/src/sgml/history.sgml#L15"
+        }
+      ]
+    },
+    {
       "id": "database",
       "english": {
         "term": "Database",
