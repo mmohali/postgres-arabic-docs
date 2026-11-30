@@ -37,6 +37,63 @@ Customization of header
 
 (overrides html/chunk-common.xsl)
 -->
+
+<!-- Use Arabic navigation labels on translated Arabic pages while retaining
+     the upstream DocBook labels for pages that are still in English. -->
+<xsl:template name="navig.content">
+  <xsl:param name="direction" select="'next'"/>
+
+  <xsl:variable name="navtext">
+    <xsl:choose>
+      <xsl:when test="@lang = 'ar' or @xml:lang = 'ar'
+                      or ancestor::*[@lang = 'ar' or @xml:lang = 'ar']">
+        <xsl:choose>
+          <xsl:when test="$direction = 'prev'">السابق</xsl:when>
+          <xsl:when test="$direction = 'next'">التالي</xsl:when>
+          <xsl:when test="$direction = 'up'">أعلى</xsl:when>
+          <xsl:when test="$direction = 'home'">الرئيسية</xsl:when>
+          <xsl:otherwise>xxx</xsl:otherwise>
+        </xsl:choose>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:choose>
+          <xsl:when test="$direction = 'prev'">
+            <xsl:call-template name="gentext.nav.prev"/>
+          </xsl:when>
+          <xsl:when test="$direction = 'next'">
+            <xsl:call-template name="gentext.nav.next"/>
+          </xsl:when>
+          <xsl:when test="$direction = 'up'">
+            <xsl:call-template name="gentext.nav.up"/>
+          </xsl:when>
+          <xsl:when test="$direction = 'home'">
+            <xsl:call-template name="gentext.nav.home"/>
+          </xsl:when>
+          <xsl:otherwise>xxx</xsl:otherwise>
+        </xsl:choose>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:variable>
+
+  <xsl:choose>
+    <xsl:when test="$navig.graphics != 0">
+      <img>
+        <xsl:attribute name="src">
+          <xsl:value-of select="$navig.graphics.path"/>
+          <xsl:value-of select="$direction"/>
+          <xsl:value-of select="$navig.graphics.extension"/>
+        </xsl:attribute>
+        <xsl:attribute name="alt">
+          <xsl:value-of select="$navtext"/>
+        </xsl:attribute>
+      </img>
+    </xsl:when>
+    <xsl:otherwise>
+      <xsl:value-of select="$navtext"/>
+    </xsl:otherwise>
+  </xsl:choose>
+</xsl:template>
+
 <xsl:template name="header.navigation">
   <xsl:param name="prev" select="/foo"/>
   <xsl:param name="next" select="/foo"/>
