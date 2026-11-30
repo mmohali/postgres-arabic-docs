@@ -77,3 +77,71 @@ terms:
         file: doc/src/sgml/glossary.sgml
         line: 577
         url: https://github.com/postgres/postgres/blob/4fba8bb0e57c3c281cbf28f4b5e172ca89baae03/doc/src/sgml/glossary.sgml#L577
+
+  - id: postgres
+    english:
+      term: Postgres
+      aliases: []
+
+    arabic:
+      preferred: بوستجريس
+      alternatives: []
+
+    definition:
+      en: An official short project name that is easier to pronounce than PostgreSQL.
+      ar: اسم رسمي مختصر للمشروع، ويُستخدم إلى جانب الاسم الكامل PostgreSQL.
+
+    status: approved
+    guidance:
+      use: قدّم الاسم في النص العربي بصيغة «بوستجريس (Postgres)» عند أول ورود له.
+      avoid: لا تستخدم «بوستجريس» بدلًا من POSTGRES أو Postgres95 عندما يكون اختلاف الاسم التاريخي مهمًا.
+
+    text_usage: bilingual
+
+    review:
+      reviewed_by:
+        - Mohamed Ali (mmohali)
+      reviewed_at: "2026-11-30"
+
+    sources:
+      - kind: PostgreSQL documentation
+        version: "19"
+        section: A Brief History of PostgreSQL
+        revision: 4fba8bb0e57c3c281cbf28f4b5e172ca89baae03
+        file: doc/src/sgml/history.sgml
+        line: 206
+        url: https://github.com/postgres/postgres/blob/4fba8bb0e57c3c281cbf28f4b5e172ca89baae03/doc/src/sgml/history.sgml#L206
+
+  - id: postgresql
+    english:
+      term: PostgreSQL
+      aliases: []
+
+    arabic:
+      preferred: بوستجري إس كيو إل
+      alternatives: []
+
+    definition:
+      en: The official full name of the PostgreSQL database management system and project.
+      ar: الاسم الرسمي الكامل لنظام إدارة قواعد البيانات ومشروع PostgreSQL.
+
+    status: approved
+    guidance:
+      use: قدّم الاسم في النص العربي بصيغة «بوستجري إس كيو إل (PostgreSQL)» عند أول ورود له.
+      avoid: لا تستبدل الاسم الإنجليزي الرسمي بالصيغة العربية وحدها في الشيفرة أو الروابط أو المعرّفات التقنية.
+
+    text_usage: bilingual
+
+    review:
+      reviewed_by:
+        - Mohamed Ali (mmohali)
+      reviewed_at: "2026-11-30"
+
+    sources:
+      - kind: PostgreSQL documentation
+        version: "19"
+        section: A Brief History of PostgreSQL
+        revision: 4fba8bb0e57c3c281cbf28f4b5e172ca89baae03
+        file: doc/src/sgml/history.sgml
+        line: 197
+        url: https://github.com/postgres/postgres/blob/4fba8bb0e57c3c281cbf28f4b5e172ca89baae03/doc/src/sgml/history.sgml#L197

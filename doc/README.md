@@ -40,6 +40,11 @@ name in parentheses at its first occurrence, for example:
 `مايكل ستونبركر (Michael Stonebraker)`. Mark the English name with
 `<foreignphrase lang="en">` so it remains left-to-right inside Arabic prose.
 
+Introduce the project names bilingually in Arabic prose and standalone
+headings: `بوستجريس (Postgres)` and
+`بوستجري إس كيو إل (PostgreSQL)`. Preserve the exact English spelling in
+code, links, identifiers, and other technical contexts.
+
 Use `lang="ar"` on an individual translated element while a file contains both
 English and Arabic. Set the book language in `postgres.sgml` only when the
 manual is ready to use Arabic as its default language.

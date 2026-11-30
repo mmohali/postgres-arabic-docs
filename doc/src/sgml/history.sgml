@@ -1,7 +1,7 @@
 <!-- doc/src/sgml/history.sgml -->
 
 <sect1 id="history" lang="ar">
- <title>نبذة تاريخية عن <productname>PostgreSQL</productname></title>
+ <title>نبذة تاريخية عن بوستجري إس كيو إل (<productname>PostgreSQL</productname>)</title>
 
  <indexterm zone="history">
   <primary>التاريخ</primary>
@@ -180,7 +180,7 @@
  </sect2>
 
  <sect2 id="history-postgresql">
-  <title><productname>PostgreSQL</productname></title>
+  <title>بوستجري إس كيو إل (<productname>PostgreSQL</productname>)</title>
 
   <para>
    بحلول عام ١٩٩٦، اتضح أن اسم <quote>Postgres95</quote> لن يصمد أمام اختبار
@@ -193,9 +193,10 @@
   </para>
 
   <para>
-   لا يزال <productname>Postgres</productname> اسمًا رسميًا للمشروع، بحكم
-   الإرث التاريخي، ولأن الناس يجدون نطق <productname>Postgres</productname>
-   أسهل من نطق <productname>PostgreSQL</productname>.
+   لا يزال بوستجريس (<productname>Postgres</productname>) اسمًا رسميًا
+   للمشروع، بحكم الإرث التاريخي، ولأن الناس يجدون نطق بوستجريس
+   (<productname>Postgres</productname>) أسهل من نطق بوستجري إس كيو إل
+   (<productname>PostgreSQL</productname>).
   </para>
 
   <para>

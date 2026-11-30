@@ -58,3 +58,53 @@ Shared terminology for the Arabic translation of PostgreSQL 19 documentation.
 **Sources:**
 - [PostgreSQL glossary (version 19, Database)](https://www.postgresql.org/docs/19/glossary.html#GLOSSARY-DATABASE)
 - [Source (doc/src/sgml/glossary.sgml, line 577)](https://github.com/postgres/postgres/blob/4fba8bb0e57c3c281cbf28f4b5e172ca89baae03/doc/src/sgml/glossary.sgml#L577)
+
+## Postgres — بوستجريس
+
+- **ID:** `postgres`
+- **Status:** `approved`
+- **English aliases:** None
+- **Arabic alternatives:** None
+- **Text usage:** `bilingual`
+
+**English definition:** An official short project name that is easier to pronounce than PostgreSQL.
+
+<div lang="ar" dir="rtl">
+
+**التعريف:** اسم رسمي مختصر للمشروع، ويُستخدم إلى جانب الاسم الكامل PostgreSQL.
+
+**الاستخدام:** قدّم الاسم في النص العربي بصيغة «بوستجريس (Postgres)» عند أول ورود له.
+
+**تجنّب:** لا تستخدم «بوستجريس» بدلًا من POSTGRES أو Postgres95 عندما يكون اختلاف الاسم التاريخي مهمًا.
+
+</div>
+
+**Review:** Mohamed Ali (mmohali) (2026-11-30)
+
+**Sources:**
+- [PostgreSQL documentation (version 19, A Brief History of PostgreSQL, doc/src/sgml/history.sgml, line 206)](https://github.com/postgres/postgres/blob/4fba8bb0e57c3c281cbf28f4b5e172ca89baae03/doc/src/sgml/history.sgml#L206)
+
+## PostgreSQL — بوستجري إس كيو إل
+
+- **ID:** `postgresql`
+- **Status:** `approved`
+- **English aliases:** None
+- **Arabic alternatives:** None
+- **Text usage:** `bilingual`
+
+**English definition:** The official full name of the PostgreSQL database management system and project.
+
+<div lang="ar" dir="rtl">
+
+**التعريف:** الاسم الرسمي الكامل لنظام إدارة قواعد البيانات ومشروع PostgreSQL.
+
+**الاستخدام:** قدّم الاسم في النص العربي بصيغة «بوستجري إس كيو إل (PostgreSQL)» عند أول ورود له.
+
+**تجنّب:** لا تستبدل الاسم الإنجليزي الرسمي بالصيغة العربية وحدها في الشيفرة أو الروابط أو المعرّفات التقنية.
+
+</div>
+
+**Review:** Mohamed Ali (mmohali) (2026-11-30)
+
+**Sources:**
+- [PostgreSQL documentation (version 19, A Brief History of PostgreSQL, doc/src/sgml/history.sgml, line 197)](https://github.com/postgres/postgres/blob/4fba8bb0e57c3c281cbf28f4b5e172ca89baae03/doc/src/sgml/history.sgml#L197)
