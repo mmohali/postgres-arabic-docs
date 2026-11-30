@@ -179,7 +179,7 @@ Later occurrences can use the familiar acronym:
 
 <div lang="ar" dir="rtl">
 
-### آلية العمل على المسرد
+### آلية العمل على معجم المصطلحات
 
 ملف `terms.yaml` هو المصدر الأساسي للمصطلحات، وهو الملف الوحيد الذي يُعدَّل يدويًا. بعد إضافة المصطلح أو مراجعته، يُشغَّل الأمر `ruby scripts/build_glossary.rb` للتحقّق من البنية وإنشاء نسخ JSON وMarkdown وHTML من المصدر نفسه.
 
