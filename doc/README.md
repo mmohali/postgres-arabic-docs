@@ -29,9 +29,10 @@ Translate human-readable prose in the SGML files while preserving:
 - URLs and other technical identifiers.
 
 Use Arabic-Indic digits (`٠١٢٣٤٥٦٧٨٩`) for numbers in ordinary Arabic prose,
-including calendar years, counts, and percentages. Preserve Western digits in
-SQL, code, version identifiers such as `1.0.x` and `4.2`, filenames, URLs, and
-product names such as `Postgres95` and `Sequoia 2000`.
+including calendar years, counts, percentages, and generated section labels
+such as `٢.١`. Preserve Western digits in SQL, code, version identifiers such
+as `1.0.x` and `4.2`, filenames, URLs, and product names such as `Postgres95`
+and `Sequoia 2000`.
 
 Transliterate a person's name into Arabic and include the original English
 name in parentheses at its first occurrence, for example:

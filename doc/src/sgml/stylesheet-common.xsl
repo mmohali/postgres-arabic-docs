@@ -89,6 +89,20 @@
   <xsl:call-template name="inline.boldseq"/>
 </xsl:template>
 
+<!-- Use Arabic-Indic digits for generated labels inside Arabic content.
+     Calling the imported DocBook template first preserves its numbering and
+     punctuation rules; translate() changes only the displayed digits. -->
+<xsl:template match="*[@lang='ar' or @xml:lang='ar' or
+                       ancestor::*[@lang='ar' or @xml:lang='ar']]"
+              mode="label.markup" priority="10">
+  <xsl:variable name="label">
+    <xsl:apply-imports/>
+  </xsl:variable>
+  <xsl:value-of select="translate(string($label),
+                                  '0123456789',
+                                  '٠١٢٣٤٥٦٧٨٩')"/>
+</xsl:template>
+
 
 <!-- Special support for Tcl synopses -->
 
