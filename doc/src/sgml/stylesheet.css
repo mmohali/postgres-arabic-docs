@@ -211,3 +211,8 @@ a.id_link {
 	direction: ltr;
 	unicode-bidi: isolate;
 }
+
+:lang(ar) :lang(en) {
+	direction: ltr;
+	unicode-bidi: isolate;
+}

@@ -32,7 +32,8 @@
 
   <para>
    حظي مشروع <productname>POSTGRES</productname>، الذي قاده الأستاذ مايكل
-   ستونبريكر، بدعم وكالة مشاريع البحوث المتطورة الدفاعية
+   ستونبركر (<foreignphrase lang="en">Michael Stonebraker</foreignphrase>)،
+   بدعم وكالة مشاريع البحوث المتطورة الدفاعية
    (<acronym>DARPA</acronym>)، ومكتب أبحاث الجيش
    (<acronym>ARO</acronym>)، والمؤسسة الوطنية للعلوم
    (<acronym>NSF</acronym>)، وشركة ESL. بدأ تنفيذ

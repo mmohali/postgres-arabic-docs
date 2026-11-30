@@ -33,6 +33,11 @@ including calendar years, counts, and percentages. Preserve Western digits in
 SQL, code, version identifiers such as `1.0.x` and `4.2`, filenames, URLs, and
 product names such as `Postgres95` and `Sequoia 2000`.
 
+Transliterate a person's name into Arabic and include the original English
+name in parentheses at its first occurrence, for example:
+`مايكل ستونبركر (Michael Stonebraker)`. Mark the English name with
+`<foreignphrase lang="en">` so it remains left-to-right inside Arabic prose.
+
 Use `lang="ar"` on an individual translated element while a file contains both
 English and Arabic. Set the book language in `postgres.sgml` only when the
 manual is ready to use Arabic as its default language.
