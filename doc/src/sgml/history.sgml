@@ -12,7 +12,7 @@
   يرجع أصل نظام إدارة قواعد البيانات الكائنية العلائقية المعروف اليوم باسم
   <productname>PostgreSQL</productname> إلى حزمة
   <productname>POSTGRES</productname> التي طُوّرت في جامعة كاليفورنيا في
-  بيركلي. وبعد عقود من التطوير، أصبح
+  بيركيلي. وبعد عقود من التطوير، أصبح
   <productname>PostgreSQL</productname> اليوم أحد أكثر أنظمة قواعد البيانات
   مفتوحة المصدر تقدمًا على الإطلاق.
  </para>
@@ -24,7 +24,7 @@
  </para>
 
  <sect2 id="history-berkeley">
-  <title>مشروع <productname>POSTGRES</productname> في بيركلي</title>
+  <title>مشروع <productname>POSTGRES</productname> في بيركيلي</title>
 
   <indexterm zone="history-berkeley">
    <primary>POSTGRES</primary>
@@ -77,7 +77,7 @@
    الواضح على نحو متزايد أن صيانة شيفرة النموذج الأولي وتقديم الدعم يستهلكان قدرًا
    كبيرًا من الوقت الذي كان ينبغي تخصيصه لأبحاث قواعد البيانات. وسعيًا إلى
    تقليل عبء الدعم هذا، أنهى مشروع <productname>POSTGRES</productname> في
-   بيركلي أعماله رسميًا عند الإصدار 4.2.
+   بيركيلي أعماله رسميًا عند الإصدار 4.2.
   </para>
  </sect2>
 
@@ -93,7 +93,7 @@
    <productname>POSTGRES</productname>. ثم أُتيح
    النظام عبر الويب باسم جديد هو <productname>Postgres95</productname>،
    ليشق طريقه في العالم بوصفه نظامًا مفتوح المصدر منحدرًا من شيفرة
-   <productname>POSTGRES</productname> الأصلية التي طُوّرت في بيركلي.
+   <productname>POSTGRES</productname> الأصلية التي طُوّرت في بيركيلي.
   </para>
 
   <para>
@@ -186,7 +186,7 @@
    <productname>POSTGRES</productname> الأصلي والإصدارات الأحدث التي تدعم
    <acronym>SQL</acronym>. وفي الوقت نفسه، جعلنا ترقيم الإصدارات يبدأ من 6.0،
    فعادت الأرقام إلى التسلسل الذي بدأه أصلًا مشروع
-   <productname>POSTGRES</productname> في بيركلي.
+   <productname>POSTGRES</productname> في بيركيلي.
   </para>
 
   <para>
