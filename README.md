@@ -24,6 +24,20 @@ The repository is in its initial setup phase. The immediate focus is agreeing on
 
 The initial target is PostgreSQL 19. Translations will be added progressively; a complete Arabic manual is not available yet.
 
+## Documentation source and version branches
+
+The documentation is translated from PostgreSQL's original DocBook SGML
+source, rather than from generated HTML. Each PostgreSQL major version has a
+dedicated translation branch:
+
+- [`docs-19`](https://github.com/mmohali/postgres-arabic-docs/tree/docs-19) tracks PostgreSQL `REL_19_STABLE`.
+- Future major versions will use branches such as `docs-20`.
+
+The source keeps PostgreSQL's original `doc/src/sgml` layout so changes from
+the matching English branch can be reviewed and merged. Generated HTML is
+published as a normal right-to-left website through GitHub Pages at
+<https://mmohali.github.io/postgres-arabic-docs/>.
+
 ## Terminology glossary
 
 The `glossary/` directory contains the shared English–Arabic terminology used throughout the translation. Each entry records the selected Arabic term, its English definition, Arabic explanation, usage guidance, review status, and links to the matching PostgreSQL 19 sources.
