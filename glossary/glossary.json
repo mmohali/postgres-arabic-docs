@@ -26,7 +26,7 @@
         "use": "المصطلح الأساسي للإشارة إلى قاعدة بيانات في PostgreSQL.",
         "avoid": "لا يُستخدم بدلًا من «مجموعة قواعد بيانات» عند ترجمة database cluster."
       },
-      "preserve_in_code": false,
+      "text_usage": "translated",
       "review": {
         "reviewed_by": [],
         "reviewed_at": null

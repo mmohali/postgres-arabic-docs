@@ -75,7 +75,93 @@ ruby scripts/build_glossary.rb
 6. The builder validates the YAML and regenerates the JSON, Markdown, and HTML files. Commit the YAML and all regenerated files together in the same pull request.
 7. During documentation translation, use the glossary as a concept guide rather than a blind word-replacement list. Check the surrounding PostgreSQL context when a term has more than one meaning.
 
-The `preserve_in_code` field controls whether an entry represents an exact name that must stay unchanged inside code. SQL syntax, command names, function names, configuration parameters, and identifiers always remain unchanged in code examples even when the surrounding prose is translated.
+### Understanding `text_usage`
+
+The `text_usage` field controls how a glossary term appears in normal explanatory text, including sentences, paragraphs, headings, and notes. It has three possible values:
+
+| Value | Use |
+| --- | --- |
+| `translated` | Use the approved Arabic term in normal text. |
+| `preserve` | Keep the exact English technical name in normal Arabic text. |
+| `bilingual` | Introduce the Arabic term together with the English term or acronym. |
+
+#### `translated`
+
+Use `translated` for a concept such as Database that should appear in Arabic in normal text:
+
+```yaml
+english:
+  term: Database
+arabic:
+  preferred: قاعدة بيانات
+text_usage: translated
+```
+
+English:
+
+```text
+A database contains schemas and tables.
+```
+
+Arabic:
+
+```text
+تحتوي قاعدة البيانات على مخططات وجداول.
+```
+
+#### `preserve`
+
+Use `preserve` for an exact technical name such as the SQL command `SELECT`:
+
+```yaml
+english:
+  term: SELECT
+arabic:
+  preferred: SELECT
+text_usage: preserve
+```
+
+English:
+
+```text
+Use `SELECT` to retrieve rows from a table.
+```
+
+Arabic:
+
+```text
+استخدم الأمر `SELECT` لاسترجاع الصفوف من الجدول.
+```
+
+The surrounding sentence is translated, while the exact command name remains unchanged.
+
+#### `bilingual`
+
+Use `bilingual` for a term or acronym that readers should learn alongside its Arabic translation:
+
+```yaml
+english:
+  term: Write-ahead log
+  aliases:
+    - WAL
+arabic:
+  preferred: سجلّ الكتابة المسبقة
+text_usage: bilingual
+```
+
+First occurrence:
+
+```text
+يستخدم PostgreSQL سجلّ الكتابة المسبقة (`WAL`) لضمان سلامة البيانات.
+```
+
+Later occurrences can use the familiar acronym:
+
+```text
+تُرسل سجلات `WAL` إلى الخادم الاحتياطي.
+```
+
+`text_usage` applies only to normal explanatory text. SQL syntax, shell commands, function names, parameter names, literal values, filenames, and identifiers always remain unchanged inside code and command examples.
 
 <div lang="ar" dir="rtl">
 
@@ -84,6 +170,8 @@ The `preserve_in_code` field controls whether an entry represents an exact name 
 ملف `terms.yaml` هو المصدر الأساسي للمصطلحات، وهو الملف الوحيد الذي يُعدَّل يدويًا. بعد إضافة المصطلح أو مراجعته، يُشغَّل الأمر `ruby scripts/build_glossary.rb` للتحقّق من البنية وإنشاء نسخ JSON وMarkdown وHTML من المصدر نفسه.
 
 يبدأ المصطلح بالحالة `draft`، ثم ينتقل إلى `in_review` أثناء المراجعة التقنية واللغوية، وبعد اتفاق المراجعين يُعتمد بالحالة `approved` مع تسجيل أسماء المراجعين وتاريخ المراجعة. يجب على أدوات الذكاء الاصطناعي تطبيق المصطلحات المعتمدة فقط تطبيقًا تلقائيًا، أما المصطلحات الأخرى فتُعرض بوصفها مقترحات تحتاج إلى مراجعة.
+
+يحدد الحقل `text_usage` كيفية كتابة المصطلح في النصوص التوضيحية العادية. تعني القيمة `translated` استخدام المصطلح العربي المعتمد، وتعني `preserve` إبقاء الاسم التقني الإنجليزي كما هو، وتعني `bilingual` تقديم المصطلح العربي مع المصطلح الإنجليزي أو الاختصار عند أول ظهور. تبقى صياغة SQL والأوامر والدوال والمعلمات والمعرّفات كما هي دائمًا داخل أمثلة الشيفرة والأوامر.
 
 </div>
 

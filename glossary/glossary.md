@@ -13,7 +13,7 @@ Shared terminology for the Arabic translation of PostgreSQL 19 documentation.
 - **Status:** `draft`
 - **English aliases:** None
 - **Arabic alternatives:** None
-- **Preserve in code:** `false`
+- **Text usage:** `translated`
 
 **English definition:** A named collection of local SQL objects.
 

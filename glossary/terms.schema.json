@@ -45,7 +45,7 @@
         "definition",
         "status",
         "guidance",
-        "preserve_in_code",
+        "text_usage",
         "review",
         "sources"
       ],
@@ -101,7 +101,9 @@
             "avoid": { "$ref": "#/$defs/nonEmptyString" }
           }
         },
-        "preserve_in_code": { "type": "boolean" },
+        "text_usage": {
+          "enum": ["translated", "preserve", "bilingual"]
+        },
         "review": {
           "type": "object",
           "additionalProperties": false,

@@ -9,6 +9,7 @@ ROOT = File.expand_path("..", __dir__)
 GLOSSARY = File.join(ROOT, "glossary")
 INPUT = File.join(GLOSSARY, "terms.yaml")
 STATUSES = %w[draft in_review approved deprecated].freeze
+TEXT_USAGES = %w[translated preserve bilingual].freeze
 
 def require_hash(parent, key, location)
   value = parent[key]
@@ -70,7 +71,10 @@ def validate!(data)
 
     guidance = require_hash(term, "guidance", location)
     %w[use avoid].each { |key| require_string(guidance, key, "#{location}.guidance") }
-    raise "#{location}.preserve_in_code must be true or false" unless [true, false].include?(term["preserve_in_code"])
+    text_usage = require_string(term, "text_usage", location)
+    unless TEXT_USAGES.include?(text_usage)
+      raise "#{location}.text_usage must be one of #{TEXT_USAGES.join(', ')}"
+    end
 
     review = require_hash(term, "review", location)
     reviewers = require_string_array(review, "reviewed_by", "#{location}.review")
@@ -120,7 +124,7 @@ def markdown_for(data)
       "- **Status:** `#{term['status']}`",
       "- **English aliases:** #{english['aliases'].empty? ? 'None' : english['aliases'].join(', ')}",
       "- **Arabic alternatives:** #{arabic['alternatives'].empty? ? 'None' : arabic['alternatives'].join('، ')}",
-      "- **Preserve in code:** `#{term['preserve_in_code']}`",
+      "- **Text usage:** `#{term['text_usage']}`",
       "",
       "**English definition:** #{term.dig('definition', 'en')}",
       "",
@@ -177,7 +181,7 @@ def html_for(data)
         </div>
         <dl>
           <div><dt>Arabic alternatives</dt><dd lang="ar" dir="rtl">#{alternatives}</dd></div>
-          <div><dt>Preserve in code</dt><dd>#{term['preserve_in_code'] ? 'Yes' : 'No'}</dd></div>
+          <div><dt>Text usage</dt><dd>#{h(term['text_usage'])}</dd></div>
           <div><dt>Review</dt><dd>#{reviewers}#{reviewed_at}</dd></div>
         </dl>
         <div class="guidance" lang="ar" dir="rtl"><p><strong>الاستخدام:</strong> #{h(term.dig('guidance', 'use'))}</p><p><strong>تجنّب:</strong> #{h(term.dig('guidance', 'avoid'))}</p></div>
