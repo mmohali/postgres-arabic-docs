@@ -28,7 +28,7 @@ jobs:
       - name: Read PostgreSQL source revision
         id: upstream
         shell: bash
-        run: echo "revision=$(python3 -c 'import json; print(json.load(open(\"doc/upstream.json\"))[\"commit\"])')" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json; print('revision=' + json.load(open('doc/upstream.json'))['commit'])" >> "$GITHUB_OUTPUT"
 
       - name: Check out PostgreSQL
         uses: actions/checkout@v4
