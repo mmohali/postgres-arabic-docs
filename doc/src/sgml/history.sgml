@@ -1,92 +1,83 @@
 <!-- doc/src/sgml/history.sgml -->
 
-<sect1 id="history">
- <title>A Brief History of <productname>PostgreSQL</productname></title>
+<sect1 id="history" lang="ar">
+ <title>نبذة تاريخية عن <productname>PostgreSQL</productname></title>
 
  <indexterm zone="history">
-  <primary>history</primary>
-  <secondary>of PostgreSQL</secondary>
+  <primary>التاريخ</primary>
+  <secondary>تاريخ PostgreSQL</secondary>
  </indexterm>
 
  <para>
-  The object-relational database management system now known as
-  <productname>PostgreSQL</productname> is derived from the
-  <productname>POSTGRES</productname> package written at the
-  University of California at Berkeley.  With decades of
-  development behind it, <productname>PostgreSQL</productname> is now
-  the most advanced open-source database available anywhere.
+  يرجع أصل نظام إدارة قواعد البيانات الكائنية العلائقية المعروف اليوم باسم
+  <productname>PostgreSQL</productname> إلى حزمة
+  <productname>POSTGRES</productname> التي طُوّرت في جامعة كاليفورنيا في
+  بيركلي. وبعد عقود من التطوير، أصبح
+  <productname>PostgreSQL</productname> اليوم أحد أكثر أنظمة قواعد البيانات
+  مفتوحة المصدر تقدمًا على الإطلاق.
  </para>
 
  <para>
-  Another take on the history presented here can be found in Dr. Joe
-  Hellerstein's paper <quote>Looking Back at Postgres</quote>
+  يمكن الاطلاع على عرض آخر للتاريخ الوارد هنا في بحث الدكتور جو هيلرستين
+  <quote>نظرة إلى الوراء على Postgres</quote>
   <xref linkend="hell18"/>.
  </para>
 
  <sect2 id="history-berkeley">
-  <title>The Berkeley <productname>POSTGRES</productname> Project</title>
+  <title>مشروع <productname>POSTGRES</productname> في بيركلي</title>
 
   <indexterm zone="history-berkeley">
    <primary>POSTGRES</primary>
   </indexterm>
 
   <para>
-   The <productname>POSTGRES</productname> project, led by Professor
-   Michael Stonebraker, was sponsored by the Defense Advanced Research
-   Projects Agency (<acronym>DARPA</acronym>), the Army Research
-   Office (<acronym>ARO</acronym>), the National Science Foundation
-   (<acronym>NSF</acronym>), and ESL, Inc.  The implementation of
-   <productname>POSTGRES</productname> began in 1986.  The initial
-   concepts for the system were presented in <xref linkend="ston86"/>,
-   and the definition of the initial data model appeared in <xref
-   linkend="rowe87"/>.  The design of the rule system at that time was
-   described in <xref linkend="ston87a"/>.  The rationale and
-   architecture of the storage manager were detailed in <xref
-   linkend="ston87b"/>.
+   حظي مشروع <productname>POSTGRES</productname>، الذي قاده الأستاذ مايكل
+   ستونبريكر، بدعم وكالة مشاريع البحوث المتطورة الدفاعية
+   (<acronym>DARPA</acronym>)، ومكتب أبحاث الجيش
+   (<acronym>ARO</acronym>)، والمؤسسة الوطنية للعلوم
+   (<acronym>NSF</acronym>)، وشركة ESL. بدأ تنفيذ
+   <productname>POSTGRES</productname> عام 1986. وعُرضت المفاهيم الأولية
+   للنظام في <xref linkend="ston86"/>، وظهر تعريف نموذج البيانات الأولي في
+   <xref linkend="rowe87"/>. ووُصف تصميم نظام القواعد آنذاك في
+   <xref linkend="ston87a"/>، بينما شُرحت بالتفصيل مبررات مدير التخزين
+   وبنيته في <xref linkend="ston87b"/>.
   </para>
 
   <para>
-   <productname>POSTGRES</productname> has undergone several major
-   releases since then.  The first <quote>demoware</quote> system
-   became operational in 1987 and was shown at the 1988
-   <acronym>ACM-SIGMOD</acronym> Conference.  Version 1, described in
-   <xref linkend="ston90a"/>, was released to a few external users in
-   June 1989.  In response to a critique of the first rule system
-   (<xref linkend="ston89"/>), the rule system was redesigned (<xref
-   linkend="ston90b"/>), and Version 2 was released in June 1990 with
-   the new rule system.  Version 3 appeared in 1991 and added support
-   for multiple storage managers, an improved query executor, and a
-   rewritten rule system.  For the most part, subsequent releases
-   until <productname>Postgres95</productname> (see below) focused on
-   portability and reliability.
+   شهد <productname>POSTGRES</productname> منذ ذلك الحين عدة إصدارات رئيسية.
+   بدأ تشغيل أول نظام <quote>استعراضي</quote> عام 1987، وعُرض في مؤتمر
+   <acronym>ACM-SIGMOD</acronym> عام 1988. وأُتيح الإصدار 1، الموصوف في
+   <xref linkend="ston90a"/>، لعدد قليل من المستخدمين الخارجيين في يونيو
+   1989. واستجابةً لنقد وُجّه إلى نظام القواعد الأول
+   (<xref linkend="ston89"/>)، أُعيد تصميم نظام القواعد
+   (<xref linkend="ston90b"/>)، وصدر الإصدار 2 في يونيو 1990 متضمنًا النظام
+   الجديد. وظهر الإصدار 3 عام 1991، وأضاف دعمًا لمديري تخزين متعددين، ومنفّذًا
+   محسّنًا للاستعلامات، ونظام قواعد أُعيدت كتابته. وركّزت الإصدارات اللاحقة،
+   في معظمها وحتى <productname>Postgres95</productname> (انظر أدناه)، على
+   قابلية النقل والموثوقية.
   </para>
 
   <para>
-   <productname>POSTGRES</productname> has been used to implement many
-   different research and production applications.  These include: a
-   financial data analysis system, a jet engine performance monitoring
-   package, an asteroid tracking database, a medical information
-   database, and several geographic information systems.
-   <productname>POSTGRES</productname> has also been used as an
-   educational tool at several universities.  Finally, Illustra
-   Information Technologies (later merged into
-   <ulink url="https://www.ibm.com/analytics/informix"><productname>Informix</productname></ulink>,
-   which is now owned by <ulink
-   url="https://www.ibm.com/">IBM</ulink>) picked up the code and
-   commercialized it.  In late 1992,
-   <productname>POSTGRES</productname> became the primary data manager
-   for the Sequoia 2000 scientific computing project described in
+   استُخدم <productname>POSTGRES</productname> لتنفيذ العديد من التطبيقات
+   البحثية والإنتاجية المختلفة، ومنها: نظام لتحليل البيانات المالية، وحزمة
+   لمراقبة أداء المحركات النفاثة، وقاعدة بيانات لتتبّع الكويكبات، وقاعدة
+   بيانات للمعلومات الطبية، وعدة نظم للمعلومات الجغرافية. كما استُخدم
+   <productname>POSTGRES</productname> أداةً تعليمية في عدة جامعات. وأخيرًا،
+   تبنّت شركة Illustra Information Technologies الشيفرة وحوّلتها إلى منتج
+   تجاري (وقد اندمجت الشركة لاحقًا في
+   <ulink url="https://www.ibm.com/analytics/informix"><productname>Informix</productname></ulink>،
+   المملوكة الآن لشركة <ulink url="https://www.ibm.com/">IBM</ulink>).
+   وفي أواخر عام 1992، أصبح <productname>POSTGRES</productname> مدير البيانات
+   الأساسي لمشروع الحوسبة العلمية Sequoia 2000 الموصوف في
    <xref linkend="ston92"/>.
   </para>
 
   <para>
-   The size of the external user community nearly doubled during 1993.
-   It became increasingly obvious that maintenance of the prototype
-   code and support was taking up large amounts of time that should
-   have been devoted to database research.  In an effort to reduce
-   this support burden, the Berkeley
-   <productname>POSTGRES</productname> project officially ended with
-   Version 4.2.
+   تضاعف تقريبًا حجم مجتمع المستخدمين الخارجيين خلال عام 1993. وأصبح من
+   الواضح على نحو متزايد أن صيانة شيفرة النموذج الأولي وتقديم الدعم يستهلكان قدرًا
+   كبيرًا من الوقت الذي كان ينبغي تخصيصه لأبحاث قواعد البيانات. وسعيًا إلى
+   تقليل عبء الدعم هذا، أنهى مشروع <productname>POSTGRES</productname> في
+   بيركلي أعماله رسميًا عند الإصدار 4.2.
   </para>
  </sect2>
 
@@ -98,90 +89,87 @@
   </indexterm>
 
   <para>
-   In 1994, Andrew Yu and Jolly Chen added an SQL language interpreter
-   to <productname>POSTGRES</productname>.  Under a new name,
-   <productname>Postgres95</productname> was subsequently released to
-   the web to find its own way in the world as an open-source
-   descendant of the original <productname>POSTGRES</productname>
-   Berkeley code.
+   أضاف أندرو يو وجولي تشن عام 1994 مفسّرًا للغة SQL إلى
+   <productname>POSTGRES</productname>. ثم أُتيح
+   النظام عبر الويب باسم جديد هو <productname>Postgres95</productname>،
+   ليشق طريقه في العالم بوصفه نظامًا مفتوح المصدر منحدرًا من شيفرة
+   <productname>POSTGRES</productname> الأصلية التي طُوّرت في بيركلي.
   </para>
 
   <para>
-   <productname>Postgres95</productname> code was completely ANSI C
-   and trimmed in size by 25%. Many internal changes improved
-   performance and
-   maintainability. <productname>Postgres95</productname> release
-   1.0.x ran about 30&ndash;50% faster on the Wisconsin Benchmark compared
-   to <productname>POSTGRES</productname>, Version 4.2.  Apart from
-   bug fixes, the following were the major enhancements:
+   كُتبت شيفرة <productname>Postgres95</productname> بالكامل بلغة C المعيارية
+   وفق ANSI، وخُفّض حجمها بنسبة 25%. كما حسّنت تغييرات داخلية كثيرة الأداء
+   وقابلية الصيانة. وكان الإصدار 1.0.x من
+   <productname>Postgres95</productname> أسرع بنحو 30&ndash;50% عند تشغيل
+   اختبار Wisconsin المعياري مقارنةً بالإصدار 4.2 من
+   <productname>POSTGRES</productname>. وإلى جانب إصلاح الأخطاء، كانت
+   التحسينات الرئيسية كما يلي:
 
    <itemizedlist>
     <listitem>
      <para>
-      The query language PostQUEL was replaced with
-      <acronym>SQL</acronym> (implemented in the server).  (Interface
-      library <link linkend="libpq">libpq</link> was named after PostQUEL.)
-      Subqueries
-      were not supported until <productname>PostgreSQL</productname>
-      (see below), but they could be imitated in
-      <productname>Postgres95</productname> with user-defined
-      <acronym>SQL</acronym> functions. Aggregate functions were
-      re-implemented.  Support for the <literal>GROUP BY</literal>
-      query clause was also added.
+      استُبدلت لغة الاستعلام PostQUEL بلغة <acronym>SQL</acronym> (المنفّذة
+      في الخادم). وقد سُمّيت مكتبة الواجهة
+      <link linkend="libpq">libpq</link> نسبةً إلى PostQUEL. لم تكن
+      الاستعلامات الفرعية مدعومة حتى ظهور
+      <productname>PostgreSQL</productname> (انظر أدناه)، لكن كان من الممكن
+      محاكاتها في <productname>Postgres95</productname> باستخدام دوال
+      <acronym>SQL</acronym> يعرّفها المستخدم. كما أُعيد تنفيذ الدوال
+      التجميعية، وأُضيف دعم عبارة الاستعلام
+      <literal>GROUP BY</literal>.
      </para>
     </listitem>
 
     <listitem>
      <para>
-      A new program
-      (<application>psql</application>) was provided for interactive
-      SQL queries, which used <acronym>GNU</acronym>
-      <application>Readline</application>.  This largely superseded
-      the old <application>monitor</application> program.
+      أُضيف برنامج جديد (<application>psql</application>) للاستعلامات
+      التفاعلية بلغة SQL، وكان يستخدم مكتبة
+      <application>Readline</application> التابعة لمشروع
+      <acronym>GNU</acronym>. وقد حلّ إلى حد بعيد محل برنامج
+      <application>monitor</application> القديم.
      </para>
     </listitem>
 
     <listitem>
      <para>
-      A new front-end library, <filename>libpgtcl</filename>,
-      supported <acronym>Tcl</acronym>-based clients.  A sample shell,
-      <command>pgtclsh</command>, provided new Tcl commands to
-      interface <application>Tcl</application> programs with the
-      <productname>Postgres95</productname> server.
+      دعمت مكتبة واجهة أمامية جديدة، <filename>libpgtcl</filename>، العملاء
+      المبنيين على <acronym>Tcl</acronym>. ووفّرت صدفة نموذجية باسم
+      <command>pgtclsh</command> أوامر Tcl جديدة لربط برامج
+      <application>Tcl</application> بخادم
+      <productname>Postgres95</productname>.
      </para>
     </listitem>
 
     <listitem>
      <para>
-      The large-object interface was overhauled. The inversion large
-      objects were the only mechanism for storing large objects.  (The
-      inversion file system was removed.)
+      أُعيد تصميم واجهة الكائنات الكبيرة. وكانت كائنات Inversion الكبيرة
+      الآلية الوحيدة لتخزين الكائنات الكبيرة. (وقد أُزيل نظام ملفات
+      Inversion.)
      </para>
     </listitem>
 
     <listitem>
      <para>
-      The instance-level rule system was removed.  Rules were still
-      available as rewrite rules.
+      أُزيل نظام القواعد على مستوى المثيل، بينما ظلت القواعد متاحةً على هيئة
+      قواعد لإعادة الكتابة.
      </para>
     </listitem>
 
     <listitem>
      <para>
-      A short tutorial introducing regular <acronym>SQL</acronym>
-      features as well as those of
-      <productname>Postgres95</productname> was distributed with the
-      source code.
+      وُزّع مع الشيفرة المصدرية دليل تعليمي قصير يعرّف بخصائص
+      <acronym>SQL</acronym> القياسية، إضافةً إلى خصائص
+      <productname>Postgres95</productname>.
      </para>
     </listitem>
 
     <listitem>
      <para>
-      <acronym>GNU</acronym> make (instead of <acronym>BSD</acronym>
-      make) was used for the build.  Also,
-      <productname>Postgres95</productname> could be compiled with an
-      unpatched <productname>GCC</productname> (data alignment of
-      doubles was fixed).
+      استُخدمت أداة make التابعة لمشروع <acronym>GNU</acronym> في البناء
+      بدلًا من أداة make في <acronym>BSD</acronym>. كما أصبح من الممكن بناء
+      <productname>Postgres95</productname> باستخدام نسخة غير معدّلة من
+      <productname>GCC</productname> (بعد إصلاح محاذاة بيانات الأعداد مزدوجة
+      الدقة).
      </para>
     </listitem>
    </itemizedlist>
@@ -192,36 +180,31 @@
   <title><productname>PostgreSQL</productname></title>
 
   <para>
-   By 1996, it became clear that the name <quote>Postgres95</quote>
-   would not stand the test of time. We chose a new name,
-   <productname>PostgreSQL</productname>, to reflect the relationship
-   between the original <productname>POSTGRES</productname> and the
-   more recent versions with <acronym>SQL</acronym> capability.  At
-   the same time, we set the version numbering to start at 6.0,
-   putting the numbers back into the sequence originally begun by the
-   Berkeley <productname>POSTGRES</productname> project.
+   بحلول عام 1996، اتضح أن اسم <quote>Postgres95</quote> لن يصمد أمام اختبار
+   الزمن. لذلك اخترنا اسمًا جديدًا هو
+   <productname>PostgreSQL</productname>، ليعبّر عن الصلة بين
+   <productname>POSTGRES</productname> الأصلي والإصدارات الأحدث التي تدعم
+   <acronym>SQL</acronym>. وفي الوقت نفسه، جعلنا ترقيم الإصدارات يبدأ من 6.0،
+   فعادت الأرقام إلى التسلسل الذي بدأه أصلًا مشروع
+   <productname>POSTGRES</productname> في بيركلي.
   </para>
 
   <para>
-   <productname>Postgres</productname> is still considered an official
-   project name, both because of tradition and because people find it
-   easier to pronounce <productname>Postgres</productname> than
-   <productname>PostgreSQL</productname>.
+   لا يزال <productname>Postgres</productname> اسمًا رسميًا للمشروع، سواءً
+   بحكم التقليد أو لأن الناس يجدون نطق <productname>Postgres</productname>
+   أسهل من نطق <productname>PostgreSQL</productname>.
   </para>
 
   <para>
-   The emphasis during development of
-   <productname>Postgres95</productname> was on identifying and
-   understanding existing problems in the server code.  With
-   <productname>PostgreSQL</productname>, the emphasis has shifted to
-   augmenting features and capabilities, although work continues in
-   all areas.
+   انصب التركيز أثناء تطوير <productname>Postgres95</productname> على تحديد
+   المشكلات القائمة في شيفرة الخادم وفهمها. ومع
+   <productname>PostgreSQL</productname>، تحول التركيز إلى توسيع الخصائص
+   والإمكانات، مع استمرار العمل في جميع المجالات.
   </para>
 
   <para>
-   Details about what has happened in
-   each <productname>PostgreSQL</productname> release since then
-   can be found at
+   يمكن الاطلاع على تفاصيل ما حدث في كل إصدار من إصدارات
+   <productname>PostgreSQL</productname> منذ ذلك الحين على الرابط
    <ulink url="https://www.postgresql.org/docs/release/">https://www.postgresql.org/docs/release/</ulink>.
   </para>
  </sect2>

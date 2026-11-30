@@ -201,3 +201,13 @@ a.id_link {
 	text-align: left;
 	unicode-bidi: isolate;
 }
+
+:lang(ar) .productname,
+:lang(ar) .acronym,
+:lang(ar) .application,
+:lang(ar) .filename,
+:lang(ar) .command,
+:lang(ar) .literal {
+	direction: ltr;
+	unicode-bidi: isolate;
+}

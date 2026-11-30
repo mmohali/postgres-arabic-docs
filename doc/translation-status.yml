@@ -26,4 +26,7 @@ files:
   advanced.sgml:
     status: untranslated
     reviewer: null
+  history.sgml:
+    status: technical_review
+    reviewer: null
 
