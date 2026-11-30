@@ -1,0 +1,42 @@
+version: 1
+language: ar
+source:
+  project: PostgreSQL
+  version: "19"
+  branch: REL_19_STABLE
+
+terms:
+  - id: database
+    english:
+      term: Database
+      aliases: []
+
+    arabic:
+      preferred: قاعدة بيانات
+      alternatives: []
+
+    definition:
+      en: A named collection of local SQL objects.
+      ar: مجموعة مُسمّاة من كائنات SQL المحلية.
+
+    status: draft
+    guidance:
+      use: المصطلح الأساسي للإشارة إلى قاعدة بيانات في PostgreSQL.
+      avoid: لا يُستخدم بدلًا من «مجموعة قواعد بيانات» عند ترجمة database cluster.
+
+    preserve_in_code: false
+
+    review:
+      reviewed_by: []
+      reviewed_at: null
+
+    sources:
+      - kind: PostgreSQL glossary
+        version: "19"
+        section: Database
+        url: https://www.postgresql.org/docs/19/glossary.html#GLOSSARY-DATABASE
+      - kind: Source
+        revision: 4fba8bb0e57c3c281cbf28f4b5e172ca89baae03
+        file: doc/src/sgml/glossary.sgml
+        line: 577
+        url: https://github.com/postgres/postgres/blob/4fba8bb0e57c3c281cbf28f4b5e172ca89baae03/doc/src/sgml/glossary.sgml#L577

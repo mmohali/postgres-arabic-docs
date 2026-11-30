@@ -24,6 +24,69 @@ The repository is in its initial setup phase. The immediate focus is agreeing on
 
 The initial target is PostgreSQL 19. Translations will be added progressively; a complete Arabic manual is not available yet.
 
+## Terminology glossary
+
+The `glossary/` directory contains the shared English–Arabic terminology used throughout the translation. Each entry records the selected Arabic term, its English definition, Arabic explanation, usage guidance, review status, and links to the matching PostgreSQL 19 sources.
+
+### Directory and formats
+
+```text
+glossary/
+├── terms.yaml          # Canonical source edited by contributors
+├── terms.schema.json   # Structural rules for glossary entries
+├── glossary.md         # Generated GitHub and human-readable reference
+├── glossary.html       # Generated standalone searchable reference
+└── glossary.json       # Generated data for AI and software tools
+```
+
+The formats have different purposes:
+
+- [`terms.yaml`](glossary/terms.yaml) is the only glossary data file contributors edit directly. It is the canonical source for every generated format.
+- [`terms.schema.json`](glossary/terms.schema.json) describes required fields, valid review statuses, and data types. It validates structure, not translation quality.
+- [`glossary.md`](glossary/glossary.md) presents the glossary in a format that is easy to read and review on GitHub.
+- [`glossary.html`](glossary/glossary.html) is a standalone searchable page for human reference.
+- [`glossary.json`](glossary/glossary.json) provides the same terminology as structured data for AI tools, scripts, and translation checks.
+
+The Markdown, HTML, and JSON files are generated. Do not edit them directly because the next build will replace those edits.
+
+### Review statuses
+
+| Status | Meaning |
+| --- | --- |
+| `draft` | Proposed terminology that has not been reviewed. |
+| `in_review` | A technical or Arabic-language review is in progress. |
+| `approved` | Review is complete and the preferred Arabic term can be used consistently in translations. |
+| `deprecated` | The entry should no longer be used; its guidance should identify the replacement. |
+
+AI tools and automated translation checks should apply only `approved` terms automatically. Draft and in-review entries may be shown as suggestions, but they must not be treated as final terminology.
+
+### Glossary workflow
+
+1. Search the glossary before translating a technical term. Use the preferred Arabic wording when an approved entry exists.
+2. Add or update the entry in [`terms.yaml`](glossary/terms.yaml). Include a stable ID, definitions, usage guidance, review status, and a link to the matching PostgreSQL 19 source.
+3. Start new proposals as `draft`. Change the status to `in_review` when technical and Arabic-language review begins.
+4. Once reviewers agree on the wording, set the status to `approved` and record the reviewer names and review date.
+5. Run the glossary builder from the repository root:
+
+```shell
+ruby scripts/build_glossary.rb
+```
+
+6. The builder validates the YAML and regenerates the JSON, Markdown, and HTML files. Commit the YAML and all regenerated files together in the same pull request.
+7. During documentation translation, use the glossary as a concept guide rather than a blind word-replacement list. Check the surrounding PostgreSQL context when a term has more than one meaning.
+
+The `preserve_in_code` field controls whether an entry represents an exact name that must stay unchanged inside code. SQL syntax, command names, function names, configuration parameters, and identifiers always remain unchanged in code examples even when the surrounding prose is translated.
+
+<div lang="ar" dir="rtl">
+
+### آلية العمل على المسرد
+
+ملف `terms.yaml` هو المصدر الأساسي للمصطلحات، وهو الملف الوحيد الذي يُعدَّل يدويًا. بعد إضافة المصطلح أو مراجعته، يُشغَّل الأمر `ruby scripts/build_glossary.rb` للتحقّق من البنية وإنشاء نسخ JSON وMarkdown وHTML من المصدر نفسه.
+
+يبدأ المصطلح بالحالة `draft`، ثم ينتقل إلى `in_review` أثناء المراجعة التقنية واللغوية، وبعد اتفاق المراجعين يُعتمد بالحالة `approved` مع تسجيل أسماء المراجعين وتاريخ المراجعة. يجب على أدوات الذكاء الاصطناعي تطبيق المصطلحات المعتمدة فقط تطبيقًا تلقائيًا، أما المصطلحات الأخرى فتُعرض بوصفها مقترحات تحتاج إلى مراجعة.
+
+</div>
+
 ## Translation approach
 
 - Use the English documentation for the same PostgreSQL version as the technical reference.
