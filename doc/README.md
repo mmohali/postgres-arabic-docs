@@ -6,8 +6,6 @@ upstream path `doc/src/sgml` so that the Arabic project can use PostgreSQL's
 normal documentation build and validation tools.
 
 The exact imported revision is recorded in [`upstream.json`](upstream.json).
-Translation progress is recorded in
-[`translation-status.yml`](translation-status.yml).
 
 ## Branch model
 
@@ -55,12 +53,10 @@ source.
 ## Translation workflow
 
 1. Create a focused branch from `docs-19`.
-2. Select a file and mark it `translating` in `translation-status.yml`.
-3. Translate a manageable section, using approved entries from the glossary.
-4. Build the documentation and correct all DocBook validation errors.
-5. Request technical and Arabic-language review.
-6. Move the status through `technical_review`, `language_review`, and
-   `complete` only after the corresponding review.
+2. Translate a manageable section, using approved entries from the glossary.
+3. Build the documentation and correct all DocBook validation errors.
+4. Request technical and Arabic-language review.
+5. Address the review feedback before the pull request is merged.
 
 Build locally from the repository root with a PostgreSQL source checkout:
 
