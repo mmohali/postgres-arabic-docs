@@ -13,7 +13,7 @@
   <productname>PostgreSQL</productname> إلى حزمة
   <productname>POSTGRES</productname> التي طُوّرت في جامعة كاليفورنيا في
   بيركيلي. وبعد عقود من التطوير، أصبح
-  <productname>PostgreSQL</productname> اليوم أحد أكثر أنظمة قواعد البيانات
+  <productname>PostgreSQL</productname> اليوم أكثر أنظمة قواعد البيانات
   مفتوحة المصدر تقدمًا على الإطلاق.
  </para>
 
@@ -161,7 +161,7 @@
     <listitem>
      <para>
       وُزّع مع الشيفرة المصدرية دليل تعليمي قصير يعرّف بخصائص
-      <acronym>SQL</acronym> القياسية، إضافةً إلى خصائص
+      <acronym>SQL</acronym> المعتادة، إضافةً إلى خصائص
       <productname>Postgres95</productname>.
      </para>
     </listitem>
@@ -193,7 +193,7 @@
   </para>
 
   <para>
-   لا يزال بوستجريس (<productname>Postgres</productname>) اسمًا رسميًا
+   لا يزال بوستجريس (<productname>Postgres</productname>) يُعدّ اسمًا رسميًا
    للمشروع، بحكم الإرث التاريخي، ولأن الناس يجدون نطق بوستجريس
    (<productname>Postgres</productname>) أسهل من نطق بوستجري إس كيو إل
    (<productname>PostgreSQL</productname>).
