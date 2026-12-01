@@ -5,6 +5,7 @@ script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 repository_root=$(CDPATH= cd -- "$script_dir/.." && pwd)
 postgres_checkout=${1:-"$repository_root/../postgresql-19"}
 output_directory=${2:-"$repository_root/_site"}
+shared_project_root=${3:-}
 metadata_file="$repository_root/doc/upstream.json"
 translated_source="$repository_root/doc/src/sgml"
 
@@ -35,6 +36,23 @@ cleanup() {
 }
 trap cleanup EXIT
 
+if [[ -n "$shared_project_root" ]]; then
+  glossary_html="$shared_project_root/glossary/glossary.html"
+elif [[ -f "$repository_root/glossary/glossary.html" ]]; then
+  glossary_html="$repository_root/glossary/glossary.html"
+else
+  glossary_html="$build_workspace/glossary.html"
+  if ! git -C "$repository_root" show origin/main:glossary/glossary.html > "$glossary_html"; then
+    echo "Canonical glossary not found. Fetch origin/main or pass a main-branch checkout as the third argument." >&2
+    exit 1
+  fi
+fi
+
+if [[ ! -f "$glossary_html" ]]; then
+  echo "Canonical glossary not found: $glossary_html" >&2
+  exit 1
+fi
+
 git -C "$postgres_checkout" archive "$source_revision" | tar -xf - -C "$build_workspace"
 cp -R "$translated_source/." "$build_workspace/doc/src/sgml/"
 
@@ -47,7 +65,7 @@ cp -R "$translated_source/." "$build_workspace/doc/src/sgml/"
 mkdir -p "$output_directory/19" "$output_directory/glossary"
 cp -R "$repository_root/site/." "$output_directory/"
 cp -R "$build_workspace/doc/src/sgml/html/." "$output_directory/19/"
-cp "$repository_root/glossary/glossary.html" "$output_directory/glossary/index.html"
+cp "$glossary_html" "$output_directory/glossary/index.html"
 
 echo "Built PostgreSQL 19 Arabic documentation site at $output_directory"
 

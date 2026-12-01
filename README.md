@@ -40,7 +40,10 @@ published as a normal right-to-left website through GitHub Pages at
 
 ## Terminology glossary
 
-The `glossary/` directory contains the shared English–Arabic terminology used throughout the translation. Each entry records the selected Arabic term, its English definition, Arabic explanation, usage guidance, and links to the matching PostgreSQL 19 sources.
+The shared English–Arabic terminology is maintained only in the canonical
+[`glossary/` directory on `main`](https://github.com/mmohali/postgres-arabic-docs/tree/main/glossary).
+Version branches such as `docs-19` consume that glossary during the website
+build and do not keep a separate copy.
 
 ### Directory and formats
 
@@ -55,11 +58,11 @@ glossary/
 
 The formats have different purposes:
 
-- [`terms.yaml`](glossary/terms.yaml) is the only glossary data file contributors edit directly. It is the canonical source for every generated format.
-- [`terms.schema.json`](glossary/terms.schema.json) describes required fields and data types. It validates structure, not translation quality.
-- [`glossary.md`](glossary/glossary.md) presents the glossary in a format that is easy to read and review on GitHub.
-- [`glossary.html`](glossary/glossary.html) is a standalone searchable page for human reference.
-- [`glossary.json`](glossary/glossary.json) provides the same terminology as structured data for AI tools, scripts, and translation checks.
+- [`terms.yaml`](https://github.com/mmohali/postgres-arabic-docs/blob/main/glossary/terms.yaml) is the only glossary data file contributors edit directly. It is the canonical source for every generated format.
+- [`terms.schema.json`](https://github.com/mmohali/postgres-arabic-docs/blob/main/glossary/terms.schema.json) describes required fields and data types. It validates structure, not translation quality.
+- [`glossary.md`](https://github.com/mmohali/postgres-arabic-docs/blob/main/glossary/glossary.md) presents the glossary in a format that is easy to read and review on GitHub.
+- [`glossary.html`](https://github.com/mmohali/postgres-arabic-docs/blob/main/glossary/glossary.html) is a standalone searchable page for human reference.
+- [`glossary.json`](https://github.com/mmohali/postgres-arabic-docs/blob/main/glossary/glossary.json) provides the same terminology as structured data for AI tools, scripts, and translation checks.
 
 The Markdown, HTML, and JSON files are generated. Do not edit them directly because the next build will replace those edits.
 
@@ -74,8 +77,8 @@ status or reviewer metadata.
 ### Glossary workflow
 
 1. Search the glossary before translating a technical term. Use the preferred Arabic wording when an approved entry exists.
-2. Add or update the entry in [`terms.yaml`](glossary/terms.yaml). Include a stable ID, definitions, usage guidance, and a link to the matching PostgreSQL 19 source.
-3. Run the glossary builder from the repository root:
+2. Add or update the entry in [`terms.yaml`](https://github.com/mmohali/postgres-arabic-docs/blob/main/glossary/terms.yaml). Include a stable ID, definitions, usage guidance, and a link to the matching PostgreSQL 19 source.
+3. From a checkout of `main`, run the glossary builder from the repository root:
 
 ```shell
 ruby scripts/build_glossary.rb

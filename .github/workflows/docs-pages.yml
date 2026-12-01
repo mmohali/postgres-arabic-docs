@@ -25,6 +25,13 @@ jobs:
       - name: Check out Arabic project
         uses: actions/checkout@v4
 
+      - name: Check out shared project files from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: shared-project
+          fetch-depth: 1
+
       - name: Read PostgreSQL source revision
         id: upstream
         shell: bash
@@ -42,7 +49,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install --yes docbook-xml docbook-xsl libxml2-utils xsltproc
 
       - name: Build and validate documentation
-        run: scripts/build_docs.sh "$GITHUB_WORKSPACE/upstream-postgresql" "$GITHUB_WORKSPACE/_site"
+        run: scripts/build_docs.sh "$GITHUB_WORKSPACE/upstream-postgresql" "$GITHUB_WORKSPACE/_site" "$GITHUB_WORKSPACE/shared-project"
 
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
