@@ -8,6 +8,43 @@
   },
   "terms": [
     {
+      "id": "berkeley",
+      "english": {
+        "term": "Berkeley",
+        "aliases": [
+          "Berkeley, California",
+          "University of California, Berkeley"
+        ]
+      },
+      "arabic": {
+        "preferred": "بيركيلي",
+        "alternatives": []
+      },
+      "definition": {
+        "en": "The Arabic form of Berkeley used for the city, the University of California campus, and the Berkeley POSTGRES project.",
+        "ar": "الصيغة العربية لاسم بيركيلي عند الإشارة إلى المدينة أو حرم جامعة كاليفورنيا أو مشروع POSTGRES في بيركيلي."
+      },
+      "guidance": {
+        "use": "استخدم «بيركيلي» عند كتابة اسم Berkeley في النص العربي.",
+        "avoid": "تجنّب الصيغة «بيركلي» التي تحذف الياء الثانية."
+      },
+      "text_usage": "translated",
+      "sources": [
+        {
+          "kind": "Arabic Wikipedia",
+          "section": "بيركيلي (كاليفورنيا)",
+          "url": "https://ar.wikipedia.org/wiki/%D8%A8%D9%8A%D8%B1%D9%83%D9%8A%D9%84%D9%8A_(%D9%83%D8%A7%D9%84%D9%8A%D9%81%D9%88%D8%B1%D9%86%D9%8A%D8%A7)"
+        },
+        {
+          "kind": "Source",
+          "revision": "4fba8bb0e57c3c281cbf28f4b5e172ca89baae03",
+          "file": "doc/src/sgml/history.sgml",
+          "line": 15,
+          "url": "https://github.com/postgres/postgres/blob/4fba8bb0e57c3c281cbf28f4b5e172ca89baae03/doc/src/sgml/history.sgml#L15"
+        }
+      ]
+    },
+    {
       "id": "database",
       "english": {
         "term": "Database",
@@ -21,16 +58,11 @@
         "en": "A named collection of local SQL objects.",
         "ar": "مجموعة مُسمّاة من كائنات SQL المحلية."
       },
-      "status": "draft",
       "guidance": {
         "use": "المصطلح الأساسي للإشارة إلى قاعدة بيانات في PostgreSQL.",
         "avoid": "لا يُستخدم بدلًا من «مجموعة قواعد بيانات» عند ترجمة database cluster."
       },
       "text_usage": "translated",
-      "review": {
-        "reviewed_by": [],
-        "reviewed_at": null
-      },
       "sources": [
         {
           "kind": "PostgreSQL glossary",
@@ -44,6 +76,68 @@
           "file": "doc/src/sgml/glossary.sgml",
           "line": 577,
           "url": "https://github.com/postgres/postgres/blob/4fba8bb0e57c3c281cbf28f4b5e172ca89baae03/doc/src/sgml/glossary.sgml#L577"
+        }
+      ]
+    },
+    {
+      "id": "postgres",
+      "english": {
+        "term": "Postgres",
+        "aliases": []
+      },
+      "arabic": {
+        "preferred": "بوستجريس",
+        "alternatives": []
+      },
+      "definition": {
+        "en": "An official short project name that is easier to pronounce than PostgreSQL.",
+        "ar": "اسم رسمي مختصر للمشروع، ويُستخدم إلى جانب الاسم الكامل PostgreSQL."
+      },
+      "guidance": {
+        "use": "قدّم الاسم في النص العربي بصيغة «بوستجريس (Postgres)» عند أول ورود له.",
+        "avoid": "لا تستخدم «بوستجريس» بدلًا من POSTGRES أو Postgres95 عندما يكون اختلاف الاسم التاريخي مهمًا."
+      },
+      "text_usage": "bilingual",
+      "sources": [
+        {
+          "kind": "PostgreSQL documentation",
+          "version": "19",
+          "section": "A Brief History of PostgreSQL",
+          "revision": "4fba8bb0e57c3c281cbf28f4b5e172ca89baae03",
+          "file": "doc/src/sgml/history.sgml",
+          "line": 206,
+          "url": "https://github.com/postgres/postgres/blob/4fba8bb0e57c3c281cbf28f4b5e172ca89baae03/doc/src/sgml/history.sgml#L206"
+        }
+      ]
+    },
+    {
+      "id": "postgresql",
+      "english": {
+        "term": "PostgreSQL",
+        "aliases": []
+      },
+      "arabic": {
+        "preferred": "بوستجري إس كيو إل",
+        "alternatives": []
+      },
+      "definition": {
+        "en": "The official full name of the PostgreSQL database management system and project.",
+        "ar": "الاسم الرسمي الكامل لنظام إدارة قواعد البيانات ومشروع PostgreSQL."
+      },
+      "guidance": {
+        "use": "قدّم الاسم في النص العربي بصيغة «بوستجري إس كيو إل (PostgreSQL)» عند أول ورود له.",
+        "avoid": "لا تستبدل الاسم الإنجليزي الرسمي بالصيغة العربية وحدها في الشيفرة أو الروابط أو المعرّفات التقنية."
+      },
+      "text_usage": "bilingual",
+      "sources": [
+        {
+          "kind": "PostgreSQL documentation",
+          "version": "19",
+          "section": "A Brief History of PostgreSQL",
+          "revision": "4fba8bb0e57c3c281cbf28f4b5e172ca89baae03",
+          "file": "doc/src/sgml/history.sgml",
+          "line": 197,
+          "url": "https://github.com/postgres/postgres/blob/4fba8bb0e57c3c281cbf28f4b5e172ca89baae03/doc/src/sgml/history.sgml#L197"
         }
       ]
     }

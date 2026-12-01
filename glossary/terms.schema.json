@@ -43,10 +43,8 @@
         "english",
         "arabic",
         "definition",
-        "status",
         "guidance",
         "text_usage",
-        "review",
         "sources"
       ],
       "properties": {
@@ -89,9 +87,6 @@
             "ar": { "$ref": "#/$defs/nonEmptyString" }
           }
         },
-        "status": {
-          "enum": ["draft", "in_review", "approved", "deprecated"]
-        },
         "guidance": {
           "type": "object",
           "additionalProperties": false,
@@ -103,24 +98,6 @@
         },
         "text_usage": {
           "enum": ["translated", "preserve", "bilingual"]
-        },
-        "review": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["reviewed_by", "reviewed_at"],
-          "properties": {
-            "reviewed_by": {
-              "type": "array",
-              "items": { "$ref": "#/$defs/nonEmptyString" },
-              "uniqueItems": true
-            },
-            "reviewed_at": {
-              "oneOf": [
-                { "type": "null" },
-                { "type": "string", "format": "date" }
-              ]
-            }
-          }
         },
         "sources": {
           "type": "array",
@@ -140,25 +117,7 @@
             }
           }
         }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": { "status": { "const": "approved" } },
-            "required": ["status"]
-          },
-          "then": {
-            "properties": {
-              "review": {
-                "properties": {
-                  "reviewed_by": { "minItems": 1 },
-                  "reviewed_at": { "type": "string", "format": "date" }
-                }
-              }
-            }
-          }
-        }
-      ]
+      }
     }
   }
 }
