@@ -21,17 +21,11 @@ terms:
       en: The Arabic form of Berkeley used for the city, the University of California campus, and the Berkeley POSTGRES project.
       ar: الصيغة العربية لاسم بيركيلي عند الإشارة إلى المدينة أو حرم جامعة كاليفورنيا أو مشروع POSTGRES في بيركيلي.
 
-    status: approved
     guidance:
       use: استخدم «بيركيلي» عند كتابة اسم Berkeley في النص العربي.
       avoid: تجنّب الصيغة «بيركلي» التي تحذف الياء الثانية.
 
     text_usage: translated
-
-    review:
-      reviewed_by:
-        - Mohamed Ali (mmohali)
-      reviewed_at: "2026-11-30"
 
     sources:
       - kind: Arabic Wikipedia
@@ -56,16 +50,11 @@ terms:
       en: A named collection of local SQL objects.
       ar: مجموعة مُسمّاة من كائنات SQL المحلية.
 
-    status: draft
     guidance:
       use: المصطلح الأساسي للإشارة إلى قاعدة بيانات في PostgreSQL.
       avoid: لا يُستخدم بدلًا من «مجموعة قواعد بيانات» عند ترجمة database cluster.
 
     text_usage: translated
-
-    review:
-      reviewed_by: []
-      reviewed_at: null
 
     sources:
       - kind: PostgreSQL glossary
@@ -91,17 +80,11 @@ terms:
       en: An official short project name that is easier to pronounce than PostgreSQL.
       ar: اسم رسمي مختصر للمشروع، ويُستخدم إلى جانب الاسم الكامل PostgreSQL.
 
-    status: approved
     guidance:
       use: قدّم الاسم في النص العربي بصيغة «بوستجريس (Postgres)» عند أول ورود له.
       avoid: لا تستخدم «بوستجريس» بدلًا من POSTGRES أو Postgres95 عندما يكون اختلاف الاسم التاريخي مهمًا.
 
     text_usage: bilingual
-
-    review:
-      reviewed_by:
-        - Mohamed Ali (mmohali)
-      reviewed_at: "2026-11-30"
 
     sources:
       - kind: PostgreSQL documentation
@@ -125,17 +108,11 @@ terms:
       en: The official full name of the PostgreSQL database management system and project.
       ar: الاسم الرسمي الكامل لنظام إدارة قواعد البيانات ومشروع PostgreSQL.
 
-    status: approved
     guidance:
       use: قدّم الاسم في النص العربي بصيغة «بوستجري إس كيو إل (PostgreSQL)» عند أول ورود له.
       avoid: لا تستبدل الاسم الإنجليزي الرسمي بالصيغة العربية وحدها في الشيفرة أو الروابط أو المعرّفات التقنية.
 
     text_usage: bilingual
-
-    review:
-      reviewed_by:
-        - Mohamed Ali (mmohali)
-      reviewed_at: "2026-11-30"
 
     sources:
       - kind: PostgreSQL documentation

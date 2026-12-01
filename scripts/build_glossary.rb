@@ -8,7 +8,6 @@ require "yaml"
 ROOT = File.expand_path("..", __dir__)
 GLOSSARY = File.join(ROOT, "glossary")
 INPUT = File.join(GLOSSARY, "terms.yaml")
-STATUSES = %w[draft in_review approved deprecated].freeze
 TEXT_USAGES = %w[translated preserve bilingual].freeze
 
 def require_hash(parent, key, location)
@@ -66,23 +65,11 @@ def validate!(data)
     definition = require_hash(term, "definition", location)
     %w[en ar].each { |key| require_string(definition, key, "#{location}.definition") }
 
-    status = require_string(term, "status", location)
-    raise "#{location}.status must be one of #{STATUSES.join(', ')}" unless STATUSES.include?(status)
-
     guidance = require_hash(term, "guidance", location)
     %w[use avoid].each { |key| require_string(guidance, key, "#{location}.guidance") }
     text_usage = require_string(term, "text_usage", location)
     unless TEXT_USAGES.include?(text_usage)
       raise "#{location}.text_usage must be one of #{TEXT_USAGES.join(', ')}"
-    end
-
-    review = require_hash(term, "review", location)
-    reviewers = require_string_array(review, "reviewed_by", "#{location}.review")
-    reviewed_at = review["reviewed_at"]
-    valid_date = reviewed_at.nil? || reviewed_at.is_a?(String) && reviewed_at.match?(/\A\d{4}-\d{2}-\d{2}\z/)
-    raise "#{location}.review.reviewed_at must be null or YYYY-MM-DD" unless valid_date
-    if status == "approved" && (reviewers.empty? || reviewed_at.nil?)
-      raise "#{location}: approved terms require reviewed_by and reviewed_at"
     end
 
     sources = term["sources"]
@@ -108,20 +95,17 @@ def markdown_for(data)
     "Shared terminology for the Arabic translation of #{source['project']} #{source['version']} documentation.",
     "",
     "- Canonical source: [`terms.yaml`](terms.yaml)",
-    "- Review states: `draft`, `in_review`, `approved`, `deprecated`",
-    "- Terms available to translation work automatically: `approved` only",
+    "- Every published entry is approved through a merged pull request.",
     ""
   ]
 
   data.fetch("terms").each do |term|
     english = term.fetch("english")
     arabic = term.fetch("arabic")
-    review = term.fetch("review")
     lines.concat([
       "## #{english['term']} — #{arabic['preferred']}",
       "",
       "- **ID:** `#{term['id']}`",
-      "- **Status:** `#{term['status']}`",
       "- **English aliases:** #{english['aliases'].empty? ? 'None' : english['aliases'].join(', ')}",
       "- **Arabic alternatives:** #{arabic['alternatives'].empty? ? 'None' : arabic['alternatives'].join('، ')}",
       "- **Text usage:** `#{term['text_usage']}`",
@@ -137,8 +121,6 @@ def markdown_for(data)
       "**تجنّب:** #{term.dig('guidance', 'avoid')}",
       "",
       "</div>",
-      "",
-      "**Review:** #{review['reviewed_by'].empty? ? 'Not reviewed' : review['reviewed_by'].join(', ')}#{review['reviewed_at'] ? " (#{review['reviewed_at']})" : ''}",
       "",
       "**Sources:**"
     ])
@@ -162,17 +144,13 @@ def html_for(data)
   cards = data.fetch("terms").map do |term|
     english = term.fetch("english")
     arabic = term.fetch("arabic")
-    review = term.fetch("review")
     search = [term["id"], english["term"], *english["aliases"], arabic["preferred"], *arabic["alternatives"], term.dig("definition", "en"), term.dig("definition", "ar")].join(" ").downcase
     sources = term.fetch("sources").map { |item| %(<li><a href="#{h(item['url'])}">#{h(item['kind'])}</a></li>) }.join
     alternatives = arabic["alternatives"].empty? ? "لا توجد" : arabic["alternatives"].map { |item| h(item) }.join("، ")
-    reviewers = review["reviewed_by"].empty? ? "Not reviewed" : h(review["reviewed_by"].join(", "))
-    reviewed_at = review["reviewed_at"] ? " · #{h(review['reviewed_at'])}" : ""
     <<~CARD
-      <article class="term" data-status="#{h(term['status'])}" data-search="#{h(search)}">
+      <article class="term" data-search="#{h(search)}">
         <div class="term-head">
           <div><span class="id">#{h(term['id'])}</span><h2>#{h(english['term'])}</h2></div>
-          <span class="status #{h(term['status'])}">#{h(term['status'].tr('_', ' '))}</span>
         </div>
         <p class="arabic-term" lang="ar" dir="rtl">#{h(arabic['preferred'])}</p>
         <div class="definitions">
@@ -182,7 +160,6 @@ def html_for(data)
         <dl>
           <div><dt>Arabic alternatives</dt><dd lang="ar" dir="rtl">#{alternatives}</dd></div>
           <div><dt>Text usage</dt><dd>#{h(term['text_usage'])}</dd></div>
-          <div><dt>Review</dt><dd>#{reviewers}#{reviewed_at}</dd></div>
         </dl>
         <div class="guidance" lang="ar" dir="rtl"><p><strong>الاستخدام:</strong> #{h(term.dig('guidance', 'use'))}</p><p><strong>تجنّب:</strong> #{h(term.dig('guidance', 'avoid'))}</p></div>
         <details><summary>Sources</summary><ul>#{sources}</ul></details>
@@ -198,20 +175,20 @@ def html_for(data)
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <title>PostgreSQL Arabic Terminology</title>
       <style>
-        :root{--ink:#172f40;--muted:#5c6f7b;--blue:#245a7b;--line:#d8e2e5;--paper:#fff;--canvas:#f3f6f5;--green:#176447;--amber:#86571c}*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}.shell{max-width:1080px;margin:auto;padding:36px 24px 60px}header{margin-bottom:26px}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.04em;margin:0 0 8px}.subtitle{color:var(--muted);margin:0}.tools{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.tools label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px}.tools label:first-child{flex:1;min-width:250px}input,select{background:white;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;height:44px;padding:8px 12px}input{width:100%}.count{font-size:13px;color:var(--muted);margin-bottom:12px}.grid{display:grid;gap:16px}.term{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}.term-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.term-head h2{margin:3px 0 0;font-size:23px}.id{color:var(--muted);font:11px ui-monospace,monospace}.status{border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#edf1f3;color:var(--muted)}.status.approved{background:#e2f3ea;color:var(--green)}.status.in_review{background:#fff0d9;color:var(--amber)}.arabic-term{color:var(--blue);font-family:"Geeza Pro","Noto Naskh Arabic",Tahoma,sans-serif;font-size:28px;margin:14px 0}.definitions{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-block:1px solid var(--line);padding:14px 0}.definitions h3{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 5px}.definitions p{margin:0}.definitions [dir=rtl]{font-family:"Geeza Pro","Noto Naskh Arabic",Tahoma,sans-serif;font-size:17px}dl{display:flex;gap:24px;flex-wrap:wrap;margin:16px 0}dl div{min-width:150px}dt{color:var(--muted);font-size:11px}dd{margin:2px 0 0}.guidance{background:#f4f8f9;border-radius:9px;padding:10px 14px;font-family:"Geeza Pro","Noto Naskh Arabic",Tahoma,sans-serif}.guidance p{margin:5px 0}details{margin-top:14px}summary{cursor:pointer;color:var(--blue);font-weight:650}a{color:var(--blue)}.empty{background:white;border:1px solid var(--line);border-radius:12px;padding:30px;text-align:center;color:var(--muted)}footer{color:var(--muted);font-size:12px;margin-top:24px}@media(max-width:700px){.definitions{grid-template-columns:1fr}.shell{padding:24px 14px}.term{padding:17px}}
+        :root{--ink:#172f40;--muted:#5c6f7b;--blue:#245a7b;--line:#d8e2e5;--paper:#fff;--canvas:#f3f6f5}*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}.shell{max-width:1080px;margin:auto;padding:36px 24px 60px}header{margin-bottom:26px}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.04em;margin:0 0 8px}.subtitle{color:var(--muted);margin:0}.tools{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.tools label{display:flex;flex:1;min-width:250px;flex-direction:column;gap:5px;color:var(--muted);font-size:12px}input{width:100%;background:white;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;height:44px;padding:8px 12px}.count{font-size:13px;color:var(--muted);margin-bottom:12px}.grid{display:grid;gap:16px}.term{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}.term-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.term-head h2{margin:3px 0 0;font-size:23px}.id{color:var(--muted);font:11px ui-monospace,monospace}.arabic-term{color:var(--blue);font-family:"Geeza Pro","Noto Naskh Arabic",Tahoma,sans-serif;font-size:28px;margin:14px 0}.definitions{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-block:1px solid var(--line);padding:14px 0}.definitions h3{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 5px}.definitions p{margin:0}.definitions [dir=rtl]{font-family:"Geeza Pro","Noto Naskh Arabic",Tahoma,sans-serif;font-size:17px}dl{display:flex;gap:24px;flex-wrap:wrap;margin:16px 0}dl div{min-width:150px}dt{color:var(--muted);font-size:11px}dd{margin:2px 0 0}.guidance{background:#f4f8f9;border-radius:9px;padding:10px 14px;font-family:"Geeza Pro","Noto Naskh Arabic",Tahoma,sans-serif}.guidance p{margin:5px 0}details{margin-top:14px}summary{cursor:pointer;color:var(--blue);font-weight:650}a{color:var(--blue)}.empty{background:white;border:1px solid var(--line);border-radius:12px;padding:30px;text-align:center;color:var(--muted)}footer{color:var(--muted);font-size:12px;margin-top:24px}@media(max-width:700px){.definitions{grid-template-columns:1fr}.shell{padding:24px 14px}.term{padding:17px}}
       </style>
     </head>
     <body>
       <main class="shell">
         <header><h1>PostgreSQL Arabic Terminology</h1><p class="subtitle">Shared terminology for #{h(source['project'])} #{h(source['version'])} · <span lang="ar" dir="rtl">مصطلحات PostgreSQL العربية</span></p></header>
-        <div class="tools"><label>Search English or Arabic<input id="search" type="search" placeholder="Database or قاعدة بيانات"></label><label>Status<select id="status"><option value="all">All statuses</option><option value="draft">Draft</option><option value="in_review">In review</option><option value="approved">Approved</option><option value="deprecated">Deprecated</option></select></label></div>
+        <div class="tools"><label>Search English or Arabic<input id="search" type="search" placeholder="Database or قاعدة بيانات"></label></div>
         <p class="count" id="count"></p>
         <div class="grid" id="terms">#{cards}</div>
         <p class="empty" id="empty" hidden>No matching terms.</p>
         <footer>Generated from <code>terms.yaml</code>. Edit the YAML source, then run <code>ruby scripts/build_glossary.rb</code>.</footer>
       </main>
       <script>
-        (() => { const search=document.querySelector('#search'),status=document.querySelector('#status'),cards=[...document.querySelectorAll('.term')],count=document.querySelector('#count'),empty=document.querySelector('#empty'); function render(){const q=search.value.trim().toLocaleLowerCase(),s=status.value;let shown=0;for(const card of cards){const visible=(!q||card.dataset.search.toLocaleLowerCase().includes(q))&&(s==='all'||card.dataset.status===s);card.hidden=!visible;if(visible)shown++;}count.textContent=`${shown} of ${cards.length} terms`;empty.hidden=shown!==0;}search.addEventListener('input',render);status.addEventListener('change',render);render();})();
+        (() => { const search=document.querySelector('#search'),cards=[...document.querySelectorAll('.term')],count=document.querySelector('#count'),empty=document.querySelector('#empty'); function render(){const q=search.value.trim().toLocaleLowerCase();let shown=0;for(const card of cards){const visible=!q||card.dataset.search.toLocaleLowerCase().includes(q);card.hidden=!visible;if(visible)shown++;}count.textContent=`${shown} of ${cards.length} terms`;empty.hidden=shown!==0;}search.addEventListener('input',render);render();})();
       </script>
     </body>
     </html>

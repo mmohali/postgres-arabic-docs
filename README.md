@@ -40,7 +40,7 @@ published as a normal right-to-left website through GitHub Pages at
 
 ## Terminology glossary
 
-The `glossary/` directory contains the shared English–Arabic terminology used throughout the translation. Each entry records the selected Arabic term, its English definition, Arabic explanation, usage guidance, review status, and links to the matching PostgreSQL 19 sources.
+The `glossary/` directory contains the shared English–Arabic terminology used throughout the translation. Each entry records the selected Arabic term, its English definition, Arabic explanation, usage guidance, and links to the matching PostgreSQL 19 sources.
 
 ### Directory and formats
 
@@ -56,38 +56,34 @@ glossary/
 The formats have different purposes:
 
 - [`terms.yaml`](glossary/terms.yaml) is the only glossary data file contributors edit directly. It is the canonical source for every generated format.
-- [`terms.schema.json`](glossary/terms.schema.json) describes required fields, valid review statuses, and data types. It validates structure, not translation quality.
+- [`terms.schema.json`](glossary/terms.schema.json) describes required fields and data types. It validates structure, not translation quality.
 - [`glossary.md`](glossary/glossary.md) presents the glossary in a format that is easy to read and review on GitHub.
 - [`glossary.html`](glossary/glossary.html) is a standalone searchable page for human reference.
 - [`glossary.json`](glossary/glossary.json) provides the same terminology as structured data for AI tools, scripts, and translation checks.
 
 The Markdown, HTML, and JSON files are generated. Do not edit them directly because the next build will replace those edits.
 
-### Review statuses
+### Approval policy
 
-| Status | Meaning |
-| --- | --- |
-| `draft` | Proposed terminology that has not been reviewed. |
-| `in_review` | A technical or Arabic-language review is in progress. |
-| `approved` | Review is complete and the preferred Arabic term can be used consistently in translations. |
-| `deprecated` | The entry should no longer be used; its guidance should identify the replacement. |
-
-AI tools and automated translation checks should apply only `approved` terms automatically. Draft and in-review entries may be shown as suggestions, but they must not be treated as final terminology.
+Every glossary entry published in the repository is approved through a merged
+pull request. Draft proposals remain in their pull requests until reviewers
+agree on the technical meaning and Arabic wording. The pull-request history
+records the proposal and review, so individual glossary entries do not repeat
+status or reviewer metadata.
 
 ### Glossary workflow
 
 1. Search the glossary before translating a technical term. Use the preferred Arabic wording when an approved entry exists.
-2. Add or update the entry in [`terms.yaml`](glossary/terms.yaml). Include a stable ID, definitions, usage guidance, review status, and a link to the matching PostgreSQL 19 source.
-3. Start new proposals as `draft`. Change the status to `in_review` when technical and Arabic-language review begins.
-4. Once reviewers agree on the wording, set the status to `approved` and record the reviewer names and review date.
-5. Run the glossary builder from the repository root:
+2. Add or update the entry in [`terms.yaml`](glossary/terms.yaml). Include a stable ID, definitions, usage guidance, and a link to the matching PostgreSQL 19 source.
+3. Run the glossary builder from the repository root:
 
 ```shell
 ruby scripts/build_glossary.rb
 ```
 
-6. The builder validates the YAML and regenerates the JSON, Markdown, and HTML files. Commit the YAML and all regenerated files together in the same pull request.
-7. During documentation translation, use the glossary as a concept guide rather than a blind word-replacement list. Check the surrounding PostgreSQL context when a term has more than one meaning.
+4. The builder validates the YAML and regenerates the JSON, Markdown, and HTML files. Commit the YAML and all regenerated files together in the same pull request.
+5. Request technical and Arabic-language review. Merging the pull request approves its glossary entries for use in translation.
+6. During documentation translation, use the glossary as a concept guide rather than a blind word-replacement list. Check the surrounding PostgreSQL context when a term has more than one meaning.
 
 ### Understanding `text_usage`
 
@@ -183,7 +179,7 @@ Later occurrences can use the familiar acronym:
 
 ملف `terms.yaml` هو المصدر الأساسي للمصطلحات، وهو الملف الوحيد الذي يُعدَّل يدويًا. بعد إضافة المصطلح أو مراجعته، يُشغَّل الأمر `ruby scripts/build_glossary.rb` للتحقّق من البنية وإنشاء نسخ JSON وMarkdown وHTML من المصدر نفسه.
 
-يبدأ المصطلح بالحالة `draft`، ثم ينتقل إلى `in_review` أثناء المراجعة التقنية واللغوية، وبعد اتفاق المراجعين يُعتمد بالحالة `approved` مع تسجيل أسماء المراجعين وتاريخ المراجعة. يجب على أدوات الذكاء الاصطناعي تطبيق المصطلحات المعتمدة فقط تطبيقًا تلقائيًا، أما المصطلحات الأخرى فتُعرض بوصفها مقترحات تحتاج إلى مراجعة.
+يُعدّ كل مصطلح منشور في المستودع معتمدًا بعد دمج طلب السحب الخاص به. تبقى المقترحات غير المعتمدة داخل طلبات السحب حتى يتفق المراجعون على المعنى التقني والصياغة العربية، ويحتفظ سجل طلب السحب بمعلومات الاقتراح والمراجعة دون تكرارها في كل مدخل من مداخل المعجم.
 
 يحدد الحقل `text_usage` كيفية كتابة المصطلح في النصوص التوضيحية العادية. تعني القيمة `translated` استخدام المصطلح العربي المعتمد، وتعني `preserve` إبقاء الاسم التقني الإنجليزي كما هو، وتعني `bilingual` تقديم المصطلح العربي مع المصطلح الإنجليزي أو الاختصار عند أول ظهور. تبقى صياغة SQL والأوامر والدوال والمعلمات والمعرّفات كما هي دائمًا داخل أمثلة الشيفرة والأوامر.
 
