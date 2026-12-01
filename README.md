@@ -85,6 +85,44 @@ ruby scripts/build_glossary.rb
 5. Request technical and Arabic-language review. Merging the pull request approves its glossary entries for use in translation.
 6. During documentation translation, use the glossary as a concept guide rather than a blind word-replacement list. Check the surrounding PostgreSQL context when a term has more than one meaning.
 
+#### Stable glossary IDs
+
+The `id` is the permanent, machine-readable identifier for a glossary concept.
+Use lowercase English letters and numbers, with hyphens between words. Choose
+the ID when the entry is created and do not change it later, even if reviewers
+change the English term or Arabic translation. This lets links, AI tools, and
+validation scripts continue to identify the same concept over time.
+
+Examples of valid IDs are `database`, `postgresql`, and
+`write-ahead-log`. Do not use spaces, underscores, Arabic text, version
+numbers, or review states in an ID. For example:
+
+```yaml
+- id: write-ahead-log
+  english:
+    term: Write-ahead log
+    aliases:
+      - WAL
+  arabic:
+    preferred: سجلّ الكتابة المسبقة
+    alternatives: []
+  definition:
+    en: A method of recording changes before they are written to data files.
+    ar: أسلوب يسجّل التغييرات قبل كتابتها في ملفات البيانات.
+  guidance:
+    use: استخدم المصطلح العربي مع الاختصار WAL عند أول ظهور.
+    avoid: لا تترجم الاختصار WAL داخل الشيفرة أو أسماء الملفات.
+  text_usage: bilingual
+  sources:
+    - kind: PostgreSQL documentation
+      version: "19"
+      section: Write-Ahead Logging
+      url: https://www.postgresql.org/docs/19/wal-intro.html
+```
+
+If the preferred Arabic wording changes later, keep the ID
+`write-ahead-log` unchanged.
+
 ### Understanding `text_usage`
 
 The `text_usage` field controls how a glossary term appears in normal explanatory text, including sentences, paragraphs, headings, and notes. It has three possible values:
